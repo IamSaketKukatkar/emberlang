@@ -1,0 +1,32 @@
+// Binary trees: builds and throws away a great many small objects, so it
+// measures allocation, method calls and the garbage collector.
+class Tree {
+  init(left, right) {
+    this.left = left;
+    this.right = right;
+  }
+  count() {
+    if this.left == nil { return 1; }
+    return 1 + this.left.count() + this.right.count();
+  }
+}
+
+fn build(depth) {
+  if depth == 0 { return Tree(nil, nil); }
+  return Tree(build(depth - 1), build(depth - 1));
+}
+
+let max_depth = SIZE;
+print "stretch tree of depth " + str(max_depth + 1) + " has " + str(build(max_depth + 1).count()) + " nodes";
+let long_lived = build(max_depth);
+
+let depth = 4;
+while depth <= max_depth {
+  let trees = 1;
+  for i in 0..(max_depth - depth + 4) { trees = trees * 2; }
+  let nodes = 0;
+  for i in 0..trees { nodes = nodes + build(depth).count(); }
+  print str(trees) + " trees of depth " + str(depth) + " have " + str(nodes) + " nodes";
+  depth = depth + 2;
+}
+print "long-lived tree of depth " + str(max_depth) + " has " + str(long_lived.count()) + " nodes";

@@ -1,0 +1,8 @@
+// Naive recursive Fibonacci: almost nothing but function calls,
+// comparisons and small-integer arithmetic.
+fn fib(n) {
+  if n < 2 { return n; }
+  return fib(n - 1) + fib(n - 2);
+}
+
+print fib(SIZE);

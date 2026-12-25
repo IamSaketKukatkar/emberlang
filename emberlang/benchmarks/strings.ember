@@ -1,0 +1,25 @@
+// String building: turn numbers into text, reverse the text one character at
+// a time, and count palindromes. Many short-lived strings.
+fn reverse(s) {
+  let out = "";
+  let i = len(s) - 1;
+  while i >= 0 {
+    out = out + s[i];
+    i = i - 1;
+  }
+  return out;
+}
+
+let palindromes = 0;
+let total = 0;
+let last = "";
+for i in 0..SIZE {
+  let s = str(i * 7919);
+  let r = reverse(s);
+  if s == r { palindromes = palindromes + 1; }
+  last = s + "|" + r;
+  total = total + len(last);
+}
+print palindromes;
+print total;
+print last;
