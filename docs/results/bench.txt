@@ -1,0 +1,35 @@
+running fib ...
+running binary_trees ...
+running nbody ...
+running spectral_norm ...
+running strings ...
+CPU seconds, best of the repeats (lower is better)
+
+benchmark           tree   vm-none   vm-fold   vm-peep  vm-super    vm-all   cpython
+fib                2.438     0.941     0.917     0.918     0.709     0.700     0.026
+binary_trees       2.408     1.806     1.812     1.818     1.307     1.334     0.058
+nbody              1.857     1.587     1.598     1.589     1.159     1.160     0.030
+spectral_norm      1.773     1.300     1.302     1.289     0.953     1.028     0.036
+strings            2.059     1.585     1.586     1.585     1.053     1.017     0.035
+
+What the numbers mean
+
+benchmark       VM vs tree    fold  peephole   super  all opts   vs CPython
+fib                 3.48x   1.03x     1.03x   1.33x     1.34x     27.1x slower
+binary_trees        1.81x   1.00x     0.99x   1.38x     1.35x     23.0x slower
+nbody               1.60x   0.99x     1.00x   1.37x     1.37x     38.9x slower
+spectral_norm       1.72x   1.00x     1.01x   1.36x     1.26x     28.7x slower
+strings             2.02x   1.00x     1.00x   1.50x     1.56x     29.3x slower
+
+  VM vs tree: tree-walker time / VM (all optimisations) time
+  fold, peephole, super, all opts: unoptimised VM time / time with that optimisation
+  vs CPython: VM (all optimisations) time / time of the same algorithm in Python
+
+Instructions executed by the VM (exact; the same on every run)
+
+benchmark              none         fold     peephole        super          all   saved
+fib               6,991,834    6,991,834    6,991,834    5,084,972    5,084,972   27.3%
+binary_trees      9,543,294    9,543,294    9,543,294    6,535,089    6,535,089   31.5%
+nbody            12,674,236   12,674,226   12,674,236    7,705,369    7,705,359   39.2%
+spectral_norm    10,846,511   10,846,511   10,846,511    6,956,979    6,956,979   35.9%
+strings          12,061,443   12,061,443   12,061,443    6,833,721    6,833,721   43.3%

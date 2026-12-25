@@ -1,0 +1,26 @@
+$ ember run examples/tour.ember
+hello, world
+3.5
+true
+n is between 5 and 10
+[1, 4, 9, 16, 25]
+3
+circle with area 12.56636
+
+$ ember run examples/closures_in_loops.ember
+0
+10
+20
+
+$ ember run examples/mistake.ember
+5.0
+runtime error: division by zero
+  --> examples/mistake.ember:5:16
+   |
+ 5 |   return total / len(values);
+   |                ^
+  called from <script> (line 9)
+
+$ ember run examples/linked_list.ember --gc-stats
+gc: 400005 objects allocated, 380000 freed, 20005 live at exit, peak 36736, 39 collections
+3999800000

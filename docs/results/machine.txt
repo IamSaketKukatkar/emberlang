@@ -1,0 +1,5 @@
+date: 2026-12-25 06:19 IST
+python: Python 3.12.16
+system: Darwin arm64
+load before the runs: 21.45 13.64 12.11
+load after the runs: 6.61 14.84 25.08

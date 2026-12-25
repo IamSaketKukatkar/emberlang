@@ -1,0 +1,7 @@
+programs generated:        3000 (seeds 100000..102999)
+configurations per program: 8
+total runs compared:       24000
+output lines compared:     271532
+how the programs ended:    ok 2002, runtime-error 990, step-limit 8
+programs with a mismatch:  0
+time:                      289.8 s

@@ -1,0 +1,278 @@
+programs generated:        4 (seeds 0..3)
+planted bug:               fold-sub-swap (constant folder computes b - a instead of a - b)
+configurations per program: 8
+total runs compared:       32
+output lines compared:     41
+how the programs ended:    ok 2, runtime-error 2
+programs with a mismatch:  1
+time:                      0.8 s
+
+MISMATCH at seed 3 (3 configurations disagree); first:
+  configuration: vm: folding only
+  first different output line: 13
+    reference: true
+    this run:  0
+  reference ended: runtime-error: only instances have fields at 31:12 (after 23 lines of output)
+  this run ended:  runtime-error: only instances have fields at 31:12 (after 25 lines of output)
+
+smallest program found that still shows the mismatch:
+
+class C1 {
+  init() {
+    this.x2 = (0 - 7);
+    this.x3 = (2147483647 - (5 + 9007199254740993));
+  }
+  m0() {
+    let v4 = ((100 % 2) % 2);
+    fn f5(p6, p7) {
+      let w8 = 5;
+      if (((v4 * w8) % 1000003) > (p6 = this.x3)) { return len("🔥"); }
+      print w8;
+    }
+    this.x3 = (true and f5(v4, this.x2) or this.x3);
+  }
+}
+print (((3 + 7) + (2147483647 - 1)) > ((C1().m0() * 1) % 1000003));
+exit code: 1
+------------------------------------------------------------
+programs generated:        30 (seeds 0..29)
+planted bug:               fold-int-div (constant folder divides two integers with whole-number division)
+configurations per program: 8
+total runs compared:       240
+output lines compared:     556
+how the programs ended:    ok 25, runtime-error 5
+programs with a mismatch:  1
+time:                      2.0 s
+
+MISMATCH at seed 29 (3 configurations disagree); first:
+  configuration: vm: folding only
+  first different output line: 6
+    reference: 98.5999000001
+    this run:  97.8499000001
+  reference ended: runtime-error: stack overflow (too many nested calls) at 20:48 (after 12 lines of output)
+  this run ended:  runtime-error: stack overflow (too many nested calls) at 20:48 (after 12 lines of output)
+
+smallest program found that still shows the mismatch:
+
+    print (((2 - 7) / 4) + ((100.0 / ((0.001 * 0.001) + 1.0)) - (1.5 / ((3.0 * 3.0) + 1.0))));
+exit code: 1
+------------------------------------------------------------
+programs generated:        12 (seeds 0..11)
+planted bug:               peephole-not-jump (peephole drops a 'not' before a conditional jump without flipping it)
+configurations per program: 8
+total runs compared:       96
+output lines compared:     177
+how the programs ended:    ok 9, runtime-error 3
+programs with a mismatch:  1
+time:                      1.9 s
+
+MISMATCH at seed 11 (3 configurations disagree); first:
+  configuration: vm: peephole only
+  first different output line: 4
+    reference: [1, -9007199254740993, 0]
+    this run:  65536
+  reference ended: ok (after 69 lines of output)
+  this run ended:  ok (after 19 lines of output)
+
+smallest program found that still shows the mismatch:
+
+fn f1(p2, p3) {
+    let w5 = 0;
+    while !(w5 >= 5) {
+    }
+}
+let v6 = 2;
+let v7 = v6;
+  v6 = f1(((v7 - v6) + len("🔥")), ((0.0 >= 0.5) and (1000 + 0) or v7));
+exit code: 1
+------------------------------------------------------------
+programs generated:        1 (seeds 0..0)
+planted bug:               super-le-as-lt (superinstruction pass fuses '<=' + jump into the '<' compare-and-jump)
+configurations per program: 8
+total runs compared:       8
+output lines compared:     13
+how the programs ended:    ok 1
+programs with a mismatch:  1
+time:                      0.8 s
+
+MISMATCH at seed 0 (3 configurations disagree); first:
+  configuration: vm: superinstructions only
+  first different output line: 3
+    reference: <native fn len>
+    this run:  2
+  reference ended: ok (after 13 lines of output)
+  this run ended:  ok (after 17 lines of output)
+
+smallest program found that still shows the mismatch:
+
+let fs2 = [];
+for i3 in 0..4 {
+  let t4 = (-(-1));
+  if (t4 <= t4) { break; }
+  push(fs2, fn() { return ((t4 = (t4 + i3)) + t4); });
+}
+for i5 in 0..len(fs2) { print fs2[i5](); }
+exit code: 1
+------------------------------------------------------------
+programs generated:        6 (seeds 0..5)
+planted bug:               loop-no-close (compiler forgets to close a captured 'for' variable at the end of each turn)
+configurations per program: 8
+total runs compared:       48
+output lines compared:     56
+how the programs ended:    ok 3, runtime-error 3
+programs with a mismatch:  1
+time:                      1.0 s
+
+MISMATCH at seed 5 (7 configurations disagree); first:
+  configuration: vm: no optimisation
+  reference ended: ok (after 15 lines of output)
+  this run ended:  internal-error: IndexError: list index out of range (after 15 lines of output)
+
+smallest program found that still shows the mismatch:
+
+let fs19 = [];
+for i20 in 0..4 {
+  let t21 = floor((0.001 * 3));
+  push(fs19, fn() { return ((t21 = (t21 + i20)) + t21); });
+}
+exit code: 1
+------------------------------------------------------------
+programs generated:        1 (seeds 0..0)
+planted bug:               break-no-pop (compiler forgets to pop the loop body's locals on 'break')
+configurations per program: 8
+total runs compared:       8
+output lines compared:     13
+how the programs ended:    ok 1
+programs with a mismatch:  1
+time:                      0.7 s
+
+MISMATCH at seed 0 (7 configurations disagree); first:
+  configuration: vm: no optimisation
+  first different output line: 3
+    reference: <native fn len>
+    this run:  
+  reference ended: ok (after 13 lines of output)
+  this run ended:  runtime-error: index 0 is out of range for length 0 at 11:34 (after 2 lines of output)
+
+smallest program found that still shows the mismatch:
+
+let fs2 = [];
+for i3 in 0..4 {
+  let t4 = (-(-1));
+  if (t4 <= t4) { break; }
+}
+for i5 in 0..len(fs2) { print fs2[i5](); }
+exit code: 1
+------------------------------------------------------------
+programs generated:        6 (seeds 0..5)
+planted bug:               gc-skip-upvalues (collector does not trace the variables a closure captured)
+configurations per program: 8
+total runs compared:       48
+output lines compared:     56
+how the programs ended:    ok 3, runtime-error 3
+programs with a mismatch:  1
+time:                      1.1 s
+
+MISMATCH at seed 5 (2 configurations disagree); first:
+  configuration: vm: all + GC stress
+  first different output line: 8
+    reference: 0
+    this run:  
+  reference ended: ok (after 15 lines of output)
+  this run ended:  runtime-error: operands of '+' must be two numbers or two strings at 53:41 (after 7 lines of output)
+
+smallest program found that still shows the mismatch:
+
+let fs19 = [];
+for i20 in 0..4 {
+  let t21 = floor((0.001 * 3));
+  push(fs19, fn() { return ((t21 = (t21 + i20)) + t21); });
+}
+for i22 in 0..len(fs19) { print fs19[i22](); }
+exit code: 1
+------------------------------------------------------------
+programs generated:        56 (seeds 0..55)
+planted bug:               gc-skip-fields (collector does not trace the fields of an instance)
+configurations per program: 8
+total runs compared:       448
+output lines compared:     1319
+how the programs ended:    ok 46, runtime-error 10
+programs with a mismatch:  1
+time:                      1.9 s
+
+MISMATCH at seed 55 (1 configurations disagree); first:
+  configuration: vm: none + GC stress
+  first different output line: 39
+    reference: 765
+    this run:  
+  reference ended: runtime-error: only instances have fields at 94:7 (after 39 lines of output)
+  this run ended:  internal-error: AttributeError: 'NoneType' object has no attribute 'append' (after 38 lines of output)
+
+smallest program found that still shows the mismatch:
+
+class C1 {
+  init(p2) {
+    this.items = [];
+  }
+  m1() {
+    push(this.items, (1 - len("tab\t")));
+  }
+}
+class C9 {
+  init(p10) {
+    this.x11 = (-C1(p10).m1());
+  }
+}
+print C9(255).x12;
+exit code: 1
+------------------------------------------------------------
+programs generated:        1 (seeds 0..0)
+planted bug:               gc-skip-globals (collector does not treat global variables as roots)
+configurations per program: 8
+total runs compared:       8
+output lines compared:     13
+how the programs ended:    ok 1
+programs with a mismatch:  1
+time:                      1.0 s
+
+MISMATCH at seed 0 (2 configurations disagree); first:
+  configuration: vm: all + GC stress
+  first different output line: 3
+    reference: <native fn len>
+    this run:  
+  reference ended: ok (after 13 lines of output)
+  this run ended:  internal-error: TypeError: object of type 'NoneType' has no len() (after 2 lines of output)
+
+smallest program found that still shows the mismatch:
+
+let v1 = [255];
+let fs2 = [];
+let w6 = 1;
+  v1 = [len(fs2), (-(w6 * 3)), ((w6 + w6) + w6), len(v1)];
+exit code: 1
+------------------------------------------------------------
+programs generated:        4 (seeds 0..3)
+planted bug:               gc-list-early-pop (VM pops list elements off the stack before allocating the list)
+configurations per program: 8
+total runs compared:       32
+output lines compared:     41
+how the programs ended:    ok 2, runtime-error 2
+programs with a mismatch:  1
+time:                      0.7 s
+
+MISMATCH at seed 3 (2 configurations disagree); first:
+  configuration: vm: all + GC stress
+  first different output line: 3
+    reference: false
+    this run:  
+  reference ended: runtime-error: only instances have fields at 31:12 (after 23 lines of output)
+  this run ended:  internal-error: AttributeError: 'NoneType' object has no attribute 'values' (after 2 lines of output)
+
+smallest program found that still shows the mismatch:
+
+class C1 {
+}
+let v10 = [C1()];
+print (((3 + 7) + (2147483647 - 1)) > ((C1().m0() * 1) % 1000003));
+exit code: 1
+------------------------------------------------------------

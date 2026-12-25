@@ -1,0 +1,7 @@
+programs generated: 2000 (seeds 0..1999); ran to the end: 1679
+configuration   instructions    saved
+none                 997,001     0.0%
+fold                 902,809     9.4%
+peephole             981,424     1.6%
+super                746,348    25.1%
+all                  643,876    35.4%

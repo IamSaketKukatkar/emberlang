@@ -1,0 +1,8 @@
+mode       inputs  rejected  compiled  crashes  mismatches
+bytes       20000     19899       101        0           0
+tokens      20000     19948        52        0           0
+mutate      20000     18887      1113        0           0
+deep        20000     12314      7686        0           0
+time: 69.3 s
+rejected = clean compile error; crashes = any other exception from the front end;
+mismatches = compiled, but the tree-walker and the VM disagreed
