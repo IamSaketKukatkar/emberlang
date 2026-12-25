@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emberlang"
+version = "0.1.0"
+description = "A small programming language with a bytecode VM and garbage collector, checked against a reference interpreter by differential fuzzing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saket Kukatkar" }]
+keywords = ["programming-language", "interpreter", "bytecode", "virtual-machine", "garbage-collector", "compiler", "fuzzing", "differential-testing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Interpreters",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2.7", "bandit>=1.7"]
+
+[project.scripts]
+ember = "emberlang.cli:main"
+
+[tool.setuptools]
+packages = ["emberlang", "emberlang.benchmarks"]
+
+[tool.setuptools.package-data]
+"emberlang.benchmarks" = ["*.ember"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# tests: asserts, seeded random data, long lines of Ember source
+"tests/*" = ["S101", "S311", "E501"]
+# The interpreter loop is deeply nested on purpose (see the comment at the top of vm.py),
+# which pushes a few lines past the limit.
+"emberlang/vm.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
