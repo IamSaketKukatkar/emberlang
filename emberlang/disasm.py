@@ -53,7 +53,7 @@ def disassemble(proto: FunctionProto, global_names: list[str] | None = None) -> 
         line = proto.positions[ip][0]
         shown_line = f"{line:4d}" if line != last_line else "   |"
         last_line = line
-        text = f"{ip:04d} {shown_line}  {op.NAMES[opcode]:<21}"
+        text = f"{ip:04d} {shown_line}  {op.NAMES[opcode]:<22}"
         text += " ".join(f"{value:<4d}" for value in operands)
         notes = []
         which = _CONSTANT_OPERAND.get(opcode)
@@ -69,7 +69,7 @@ def disassemble(proto: FunctionProto, global_names: list[str] | None = None) -> 
         if opcode in op.SUPER:
             notes.append("[super]")
         if notes:
-            text = f"{text.rstrip():<44}; " + " ".join(notes)
+            text = f"{text.rstrip():<46}; " + " ".join(notes)
         lines.append(text.rstrip())
         ip += 1 + count
     if proto.upvalues:
