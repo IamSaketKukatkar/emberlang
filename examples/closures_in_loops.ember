@@ -1,0 +1,9 @@
+// Each turn of a 'for' loop gets a fresh loop variable, so every closure
+// made in the loop keeps its own copy. This prints 0, 10, 20.
+let callbacks = [];
+for i in 0..3 {
+  push(callbacks, fn() { return i * 10; });
+}
+for j in 0..len(callbacks) {
+  print callbacks[j]();
+}

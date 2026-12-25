@@ -1,0 +1,52 @@
+// A quick tour of the Ember language.   Run with:  ember run examples/tour.ember
+
+// Variables, numbers, strings.
+let greeting = "hello";
+let n = 7;
+print greeting + ", world";
+print n / 2;          // division always gives a float: 3.5
+print n % 2 == 1;     // true
+
+// Conditions need no brackets, but bodies need braces.
+if n > 5 and n < 10 {
+  print "n is between 5 and 10";
+} else {
+  print "n is somewhere else";
+}
+
+// Ranges and lists.
+let squares = [];
+for i in 1..6 {
+  push(squares, i * i);
+}
+print squares;        // [1, 4, 9, 16, 25]
+
+// Functions are values, and they remember the variables around them.
+fn make_counter() {
+  let count = 0;
+  return fn() {
+    count = count + 1;
+    return count;
+  };
+}
+let next = make_counter();
+next();
+next();
+print next();         // 3
+
+// Classes, with inheritance.
+class Shape {
+  init(name) { this.name = name; }
+  area() { return 0; }
+  describe() { return this.name + " with area " + str(this.area()); }
+}
+
+class Circle < Shape {
+  init(radius) {
+    super.init("circle");
+    this.radius = radius;
+  }
+  area() { return 3.14159 * this.radius * this.radius; }
+}
+
+print Circle(2).describe();

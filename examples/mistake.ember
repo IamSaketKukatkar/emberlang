@@ -1,0 +1,9 @@
+// A program with a mistake in it, to show what an error looks like.
+fn average(values) {
+  let total = 0;
+  for i in 0..len(values) { total = total + values[i]; }
+  return total / len(values);
+}
+
+print average([3, 4, 8]);
+print average([]);
